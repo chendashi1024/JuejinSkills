@@ -1,5 +1,5 @@
 """
-知乎文章发布统一流水线。
+掘金文章发布统一流水线。
 
 单一 CLI 入口，编排完整流程：
   chrome_launcher → 登录检查 → 图片下载 → 表单填写 → 发布（默认）
@@ -46,7 +46,7 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 from chrome_launcher import ensure_chrome, restart_chrome
-from cdp_publish import ZhihuPublisher, CDPError
+from cdp_publish import JuejinPublisher, CDPError
 from image_downloader import ImageDownloader
 from run_lock import SingleInstanceError, single_instance
 
@@ -94,7 +94,7 @@ def _verify_local_files_exist(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="知乎文章发布流水线")
+    parser = argparse.ArgumentParser(description="掘金文章发布流水线")
 
     # 标题
     title_group = parser.add_mutually_exclusive_group(required=True)
@@ -106,7 +106,7 @@ def main():
     content_group.add_argument("--content", help="文章正文")
     content_group.add_argument("--content-file", help="从 UTF-8 文件读取正文")
 
-    # 图片（可选，知乎文章可以纯文字发布）
+    # 图片（可选，掘金文章可以纯文字发布）
     media_group = parser.add_mutually_exclusive_group(required=False)
     media_group.add_argument("--image-urls", nargs="+", help="图片 URL 列表")
     media_group.add_argument("--images", nargs="+", help="本地图片文件路径")
@@ -194,7 +194,7 @@ def main():
 
     # --- 步骤2: 连接并检查登录 ---
     print("[pipeline] 步骤2: 检查登录状态...")
-    publisher = ZhihuPublisher(
+    publisher = JuejinPublisher(
         host=host, port=port,
         timing_jitter=timing_jitter,
         account_name=cache_account_name,
@@ -284,7 +284,7 @@ def main():
 
 if __name__ == "__main__":
     try:
-        with single_instance("zhihu_publish"):
+        with single_instance("juejin_publish"):
             main()
     except SingleInstanceError as e:
         print(f"错误: {e}", file=sys.stderr)

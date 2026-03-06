@@ -1,7 +1,7 @@
 """
 Chrome launcher with CDP remote debugging support.
 
-Manages a dedicated Chrome instance for Zhihu publishing:
+Manages a dedicated Chrome instance for Juejin publishing:
 - Detects if Chrome is already listening on the debug port
 - Launches Chrome with a dedicated user-data-dir for login persistence
 - Waits for the debug port to become available
@@ -18,7 +18,7 @@ import subprocess
 from typing import Optional
 
 CDP_PORT = 9222
-PROFILE_DIR_NAME = "ZhihuProfile"
+PROFILE_DIR_NAME = "JuejinProfile"
 STARTUP_TIMEOUT = 15  # seconds to wait for Chrome to start
 
 # Track the Chrome process we launched so we can kill it later

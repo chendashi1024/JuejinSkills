@@ -1,7 +1,7 @@
 """
-知乎多账号管理器。
+掘金多账号管理器。
 
-管理多个知乎账号，每个账号使用独立的 Chrome Profile：
+管理多个掘金账号，每个账号使用独立的 Chrome Profile：
 - 每个账号拥有独立的 user-data-dir，Cookie 隔离
 - 账号信息存储在 JSON 配置文件中
 - 支持 add/remove/list/switch 操作
@@ -26,7 +26,7 @@ ACCOUNTS_FILE = os.path.join(CONFIG_DIR, "accounts.json")
 
 # Base directory for account profiles
 PROFILES_BASE = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")),
-                              "Google", "Chrome", "ZhihuProfiles")
+                              "Google", "Chrome", "JuejinProfiles")
 
 # Default account name (for backward compatibility)
 DEFAULT_PROFILE_NAME = "default"
@@ -223,7 +223,7 @@ def account_exists(name: str) -> bool:
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="知乎账号管理器")
+    parser = argparse.ArgumentParser(description="掘金账号管理器")
     sub = parser.add_subparsers(dest="command", required=True)
 
     # list
