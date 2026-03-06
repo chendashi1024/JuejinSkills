@@ -51,3 +51,17 @@ images/publish_temp/*
 # OS
 .DS_Store
 Thumbs.db
+
+# 测试文件
+test_*.py
+analyze_*.py
+check_*.py
+debug_*.py
+explore_*.py
+list_*.py
+publish_*.py
+verify_*.py
+*.log
+*.bak
+IMPLEMENTATION_GUIDE.md
+JUEJIN_DOM_STRUCTURE.md
